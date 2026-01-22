@@ -2,7 +2,8 @@ import ProfileSlider from "./ProfileSlider";
 
 const AboutUsSection = () => {
     return (
-        <section className="  flex flex-col items-center justify-center gap-6  bg-slate-950 text-white font-inter">
+        // Added the id="about" for scrolling
+        <section id="about" className="  flex flex-col items-center justify-center gap-6  bg-slate-950 text-white font-inter">
             <main className=" w-full h-[100vh] relative ">
                 <main className="relative w-full h-full">
                     <div className="w-1/2 h-full  overflow-hidden absolute left-0 top-0">

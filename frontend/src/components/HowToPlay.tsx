@@ -1,8 +1,9 @@
-import React from "react";
+// import React from "react";
 
 const HowToPlay = () => {
   return (
-    <div className="bg-black text-white py-16 px-6 text-center">
+    // Added the id "htp" for scrolling, but it is not functional
+    <div id="htp" className="bg-black text-white py-16 px-6 text-center">
       <h2 className="text-4xl font-bold">How To Play</h2>
       <p className="mt-6 text-xl font-semibold">Welcome to LogiQuest!</p>
       <p className="mt-2 text-lg">Get ready to test your logic and knowledge! Here’s a quick guide to help you start your journey.</p>

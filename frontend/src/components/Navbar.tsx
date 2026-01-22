@@ -1,13 +1,24 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link as RouterLink, useLocation } from "react-router-dom";
+import { Link as ScrollLink } from "react-scroll";
 import { GameModeDropdown } from "./gameModes/GameModeDropdown";
 
-const navItems = [
-    { label: 'Game Modes', href: '/game-modes' },
-    { label: 'How To Play', href: '/how-to-play' },
-    { label: 'About Us', href: '/about' },
-    { label: 'FAQs', href: '/faqs' },
-] as const;
+// Added scrollId to nav items
+interface NavItem {
+    label: string;
+    href: string;
+    scrollId: string | undefined;
+    isScrollable: boolean;
+}
+
+// Added scrollId for the corresponding sections and isScrolable for the places that'll be able to be scrolled to
+const navItems: NavItem[] = [
+    {label: 'Home', href: '/', scrollId: 'home', isScrollable: true },
+    { label: 'Game Modes', href: '/game-modes', scrollId: undefined, isScrollable: false },
+    { label: 'How To Play', href: '/how-to-play', scrollId: undefined, isScrollable: true },
+    { label: 'FAQs', href: '/faqs', scrollId: 'faqs', isScrollable: true },
+    { label: 'About LogiQuest', href: '/about', scrollId: 'about', isScrollable: true },
+];
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,17 +27,17 @@ export default function Navbar() {
 
     return (
         <nav className="bg-[#033330] fixed top-0 left-0 z-50 w-full">
-            <div className="w-full px-4 md:px-20 py-3 md:h-24">
+            <div className="w-full text-xs px-4 md:px-20 py-3 md:h-24">
                 <div className="flex items-center justify-between">
                     {/* Logo */}
-                    <Link to="/" className="flex items-center">
+                    <RouterLink to="/" className="flex items-center">
                         <img
                             src="/logo.png"
                             alt="LogiQuest"
                             className="w-10 h-10 md:w-16 md:h-[4.4rem] mr-2"
                         />
                         <span className="text-[#CFFDED] text-[2rem] font-bold">LogiQuest</span>
-                    </Link>
+                    </RouterLink>
 
                     {/* Desktop Navigation */}
                     <div className="hidden md:flex items-center space-x-8">
@@ -40,14 +51,24 @@ export default function Navbar() {
                                     >
                                         {item.label}
                                     </button>
+                                ) : item.isScrollable ? (
+                                    <ScrollLink
+                                        to={item.scrollId || ''}
+                                        smooth={true}
+                                        duration={1000}
+                                        offset={-96}
+                                        className="text-white hover:text-gray-300 font-medium text-xl transition-colors cursor-pointer"
+                                    >
+                                        {item.label}
+                                    </ScrollLink>
                                 ) : (
-                                    <Link
+                                    <RouterLink
                                         to={item.href}
                                         className={`text-white hover:text-gray-300 font-medium text-xl transition-colors ${location.pathname === item.href ? "font-semibold" : ""
                                             }`}
                                     >
                                         {item.label}
-                                    </Link>
+                                    </RouterLink>
                                 )}
                                 {item.label === 'Game Modes' && isGameModeDropdownOpen && (
                                     <GameModeDropdown /> // Render the dropdown
@@ -81,15 +102,29 @@ export default function Navbar() {
                     <div className="md:hidden">
                         <div className="px-2 pt-2 pb-3 space-y-1">
                             {navItems.map((item) => (
-                                <Link
-                                    key={item.href}
-                                    to={item.href}
-                                    className={`block px-3 py-2 rounded-md text-white hover:bg-[#004d43] transition-colors ${location.pathname === item.href ? "bg-[#004d43]" : ""
-                                        }`}
-                                    onClick={() => setIsMenuOpen(false)}
-                                >
-                                    {item.label}
-                                </Link>
+                                item.isScrollable ? (
+                                    <ScrollLink
+                                        key={item.href}
+                                        to={item.scrollId || ''}
+                                        smooth={true}
+                                        duration={1000}
+                                        offset={-96}
+                                        className="block px-3 py-2 rounded-md text-white hover:bg-[#004d43] transition-colors cursor-pointer"
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        {item.label}
+                                    </ScrollLink>
+                                ) : (
+                                    <RouterLink
+                                        key={item.href}
+                                        to={item.href}
+                                        className={`block px-3 py-2 rounded-md text-white hover:bg-[#004d43] transition-colors ${location.pathname === item.href ? "bg-[#004d43]" : ""
+                                            }`}
+                                        onClick={() => setIsMenuOpen(false)}
+                                    >
+                                        {item.label}
+                                    </RouterLink>
+                                )
                             ))}
                         </div>
                     </div>

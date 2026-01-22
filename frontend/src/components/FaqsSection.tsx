@@ -62,7 +62,8 @@ const FaqsSection = () => {
     };
 
     return (
-        <section className="flex flex-col items-center bg-slate-950 text-white font-inter py-16 px-2 md:px-32 md:py-24">
+        // Added the id="faqs" for scrolling
+        <section id="faqs" className="flex flex-col items-center bg-slate-950 text-white font-inter py-16 px-2 md:px-32 md:py-24">
             <h2 className="text-3xl md:text-[45px] lg:text-3xl text-center font-bold mb-10 md:mb-24">
                 FAQs
             </h2>

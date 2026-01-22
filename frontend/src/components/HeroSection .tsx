@@ -3,7 +3,9 @@ import BackgroundImage from "../assets/background.png";
 
 const HeroSection = () => {
 	return (
+		// Added the id="home" for scrolling
 		<section
+			id="home"
 			style={{
 				backgroundImage: `url(${BackgroundImage})`,
 				backgroundSize: "cover",
