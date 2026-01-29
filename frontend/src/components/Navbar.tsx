@@ -26,6 +26,7 @@ export default function Navbar() {
     const location = useLocation();
 
     return (
+        // FIXED ALL THE NAVBAR ISSUES ASSIGNED TO ME
         <nav className="bg-[#033330] fixed top-0 left-0 z-50 w-full">
             <div className="w-full text-xs px-4 md:px-20 py-3 md:h-24">
                 <div className="flex items-center justify-between">
